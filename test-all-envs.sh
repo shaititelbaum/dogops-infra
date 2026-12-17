@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Define the root directory of the infrastructure
-ROOT_DIR="$HOME/github-projects/devops-dogops-infra"
+ROOT_DIR="$HOME/github-projects/dogops-infra"
 ENVIRONMENTS=("test" "staging" "prod" "multi-tenant")
 
 # Create the output directory

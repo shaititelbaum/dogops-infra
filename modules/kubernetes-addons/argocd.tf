@@ -45,7 +45,7 @@ resource "kubernetes_secret_v1" "github_repo_creds" {
   }
 
   data = {
-    url      = "https://github.com/shaititelbaum/devops-dogops-gitops.git"
+    url      = "https://github.com/shaititelbaum/dogops-gitops.git"
     password = local.github_pat_token
     username = "shaititelbaum"
     type     = "git"
@@ -149,6 +149,6 @@ resource "null_resource" "argocd_root_app" {
   depends_on = [helm_release.argocd, kubernetes_secret_v1.github_repo_creds, kubernetes_secret_v1.github_app_repo_creds]
 
   provisioner "local-exec" {
-    command = "aws eks update-kubeconfig --name devops-dogops-cluster-${var.environment} --region us-east-1 && curl -s -H \"Authorization: token ${local.github_pat_token}\" https://raw.githubusercontent.com/shaititelbaum/devops-dogops-gitops/master/root-app-${var.environment}.yaml | kubectl apply -n argocd -f - && curl -s https://raw.githubusercontent.com/argoproj/argo-cd/stable/notifications_catalog/install.yaml | kubectl apply -n argocd -f -"
+    command = "aws eks update-kubeconfig --name devops-dogops-cluster-${var.environment} --region us-east-1 && curl -s -H \"Authorization: token ${local.github_pat_token}\" https://raw.githubusercontent.com/shaititelbaum/dogops-gitops/main/root-app-${var.environment}.yaml | kubectl apply -n argocd -f - && curl -s https://raw.githubusercontent.com/argoproj/argo-cd/stable/notifications_catalog/install.yaml | kubectl apply -n argocd -f -"
   }
 } 

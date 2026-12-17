@@ -104,7 +104,7 @@ By defining the AWS Provider (`provider "aws"`) and the S3 Remote State (`backen
 ## 🌳 Complete Repository Tree
 
 ```text
-📦 devops-dogops-infra
+📦 dogops-infra
  ┣ 📂 .github
  ┃ ┗ 📂 workflows
  ┃ ┃ ┗ 📜 infra-ci.yaml
