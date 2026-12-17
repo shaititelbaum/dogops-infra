@@ -1,0 +1,32 @@
+{
+  "title": "DogOps Business & AI Metrics",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Active Dog Profiles",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [ { "expr": "dogops_active_profiles", "legendFormat": "Profiles" } ]
+    },
+    {
+      "type": "stat",
+      "title": "Failed Login Attempts (Security)",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [ { "expr": "dogops_login_failures_total", "legendFormat": "Failures" } ]
+    },
+    {
+      "type": "timeseries",
+      "title": "AI & S3 Latency (Seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "targets": [
+        { "expr": "rate(dogops_ai_response_seconds_sum[1m]) / rate(dogops_ai_response_seconds_count[1m])", "legendFormat": "Gemini AI" },
+        { "expr": "rate(dogops_s3_upload_seconds_sum[1m]) / rate(dogops_s3_upload_seconds_count[1m])", "legendFormat": "AWS S3" }
+      ]
+    },
+    {
+      "type": "piechart",
+      "title": "Dog Behaviors Logged",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "targets": [ { "expr": "dogops_behavior_events_total", "legendFormat": "{{event_type}}" } ]
+    }
+  ]
+}

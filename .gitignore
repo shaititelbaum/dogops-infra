@@ -1,0 +1,20 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+.DS_Store
+
+# Error screenshots
+/errors/
+
+# Terragrunt cache
+.terragrunt-cache/
+
+# Test Reports
+test-result-output/
+plan_output.log
+*.log
