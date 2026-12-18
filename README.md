@@ -4,6 +4,8 @@
 
 Welcome to the **DogOps Infrastructure** repository. This repository defines the entire AWS cloud footprint for the DogOps ecosystem using highly modular, DRY, and secure **Terraform**.
 
+> **Live Interactive Demo (FinOps `$0/mo`):** Instead of idling EKS/RDS/NAT 24/7, explore the interactive DogOps sandbox live at **[`https://dogops.co`](https://dogops.co)** (powered by [`dogops-live-demo`](https://github.com/shaititelbaum/dogops-live-demo) on GitHub Pages + Cloudflare WAF + AWS Lambda/DynamoDB 7-day TTL) or view the full portfolio at **[`https://shai.services`](https://shai.services)**.
+
 ---
 
 ## 🏗 AWS Cloud Architecture
